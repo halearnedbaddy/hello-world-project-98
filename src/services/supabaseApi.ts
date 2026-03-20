@@ -2009,7 +2009,7 @@ export async function startProductImport(fileUrl: string, fileName: string, file
 export async function getProductImportJob(jobId: string) {
   const res = await callEdgeFunction<{ data: any }>("store-api", `/products/import/${jobId}`, { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getProductCategories() {
@@ -2057,7 +2057,7 @@ export async function getProductAnalytics(productId: string, params?: {
 export async function getInventoryDashboard() {
   const res = await callEdgeFunction<{ data: any }>("store-api", "/inventory/dashboard", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getInventoryLevels(params?: { location_id?: number; low_stock_only?: boolean }) {
@@ -2070,7 +2070,7 @@ export async function getInventoryLevels(params?: { location_id?: number; low_st
     { method: "GET" }
   );
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data ?? [] };
+  return { ...res, data: (res as unknown as { data?: any }).data ?? [] };
 }
 
 export async function adjustInventory(data: {
@@ -2087,13 +2087,13 @@ export async function adjustInventory(data: {
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getInventoryLocations() {
   const res = await callEdgeFunction<{ data: any[] }>("store-api", "/inventory/locations", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data ?? [] };
+  return { ...res, data: (res as unknown as { data?: any }).data ?? [] };
 }
 
 export async function createInventoryLocation(data: {
@@ -2116,13 +2116,13 @@ export async function createInventoryLocation(data: {
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getInventoryTransfers() {
   const res = await callEdgeFunction<{ data: any[] }>("store-api", "/inventory/transfers", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data ?? [] };
+  return { ...res, data: (res as unknown as { data?: any }).data ?? [] };
 }
 
 export async function createInventoryTransfer(data: {
@@ -2136,13 +2136,13 @@ export async function createInventoryTransfer(data: {
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getInventorySuppliers() {
   const res = await callEdgeFunction<{ data: any[] }>("store-api", "/inventory/suppliers", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data ?? [] };
+  return { ...res, data: (res as unknown as { data?: any }).data ?? [] };
 }
 
 export async function createInventorySupplier(data: {
@@ -2168,7 +2168,7 @@ export async function createInventorySupplier(data: {
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function createPurchaseOrder(data: {
@@ -2186,7 +2186,7 @@ export async function createPurchaseOrder(data: {
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getInventoryAdjustments(params?: {
@@ -2204,13 +2204,13 @@ export async function getInventoryAdjustments(params?: {
     { method: "GET" }
   );
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data ?? [] };
+  return { ...res, data: (res as unknown as { data?: any }).data ?? [] };
 }
 
 export async function getReorderRecommendations() {
   const res = await callEdgeFunction<{ data: any[] }>("store-api", "/inventory/reorder-recommendations", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data ?? [] };
+  return { ...res, data: (res as unknown as { data?: any }).data ?? [] };
 }
 
 // ==================== CUSTOMERS ====================
@@ -2238,13 +2238,13 @@ export async function getCustomers(params?: {
     { method: "GET" }
   );
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getCustomer(customerId: string) {
   const res = await callEdgeFunction<{ data: any }>("store-api", `/customers/${customerId}`, { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function createCustomer(data: {
@@ -2260,7 +2260,7 @@ export async function createCustomer(data: {
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function updateCustomer(customerId: string, data: Record<string, unknown>) {
@@ -2269,7 +2269,7 @@ export async function updateCustomer(customerId: string, data: Record<string, un
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function deleteCustomer(customerId: string) {
@@ -2279,13 +2279,13 @@ export async function deleteCustomer(customerId: string) {
 export async function getCustomerOrders(customerId: string) {
   const res = await callEdgeFunction<{ data: any[] }>("store-api", `/customers/${customerId}/orders`, { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data ?? [] };
+  return { ...res, data: (res as unknown as { data?: any }).data ?? [] };
 }
 
 export async function getCustomerSegments() {
   const res = await callEdgeFunction<{ data: any[] }>("store-api", "/customers/segments", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data ?? [] };
+  return { ...res, data: (res as unknown as { data?: any }).data ?? [] };
 }
 
 export async function createCustomerSegment(data: {
@@ -2300,19 +2300,19 @@ export async function createCustomerSegment(data: {
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getCustomerAnalytics() {
   const res = await callEdgeFunction<{ data: any }>("store-api", "/customers/analytics/dashboard", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getLoyaltyProgram() {
   const res = await callEdgeFunction<{ data: any }>("store-api", "/customers/loyalty/program", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function upsertLoyaltyProgram(data: {
@@ -2333,7 +2333,7 @@ export async function upsertLoyaltyProgram(data: {
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function exportCustomers() {
@@ -2361,7 +2361,7 @@ export async function syncCustomersFromTransactions() {
 export async function getStoreSettings() {
   const res = await callEdgeFunction<{ data: any }>("store-api", "/settings", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function updateStoreSettingsGeneral(data: Record<string, unknown>) {
@@ -2370,13 +2370,13 @@ export async function updateStoreSettingsGeneral(data: Record<string, unknown>) 
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getStoreTheme() {
   const res = await callEdgeFunction<{ data: any }>("store-api", "/settings/theme", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function updateStoreTheme(data: Record<string, unknown>) {
@@ -2385,13 +2385,13 @@ export async function updateStoreTheme(data: Record<string, unknown>) {
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getStoreDomains() {
   const res = await callEdgeFunction<{ data: any[] }>("store-api", "/settings/domains", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any[] }).data ?? [] };
+  return { ...res, data: (res as unknown as { data?: any[] }).data ?? [] };
 }
 
 export async function addStoreDomain(domain: string) {
@@ -2400,13 +2400,13 @@ export async function addStoreDomain(domain: string) {
     body: { domain },
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getStoreSEOSettings() {
   const res = await callEdgeFunction<{ data: any }>("store-api", "/settings/seo", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function updateStoreSEOSettings(data: Record<string, unknown>) {
@@ -2415,13 +2415,13 @@ export async function updateStoreSEOSettings(data: Record<string, unknown>) {
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getStorePaymentSettings() {
   const res = await callEdgeFunction<{ data: any }>("store-api", "/settings/payment", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function updateStorePaymentSettings(data: Record<string, unknown>) {
@@ -2430,13 +2430,13 @@ export async function updateStorePaymentSettings(data: Record<string, unknown>) 
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getStoreShippingSettings() {
   const res = await callEdgeFunction<{ data: any }>("store-api", "/settings/shipping", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function updateStoreShippingSettings(data: Record<string, unknown>) {
@@ -2445,13 +2445,13 @@ export async function updateStoreShippingSettings(data: Record<string, unknown>)
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getStoreShippingZones() {
   const res = await callEdgeFunction<{ data: any[] }>("store-api", "/settings/shipping/zones", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any[] }).data ?? [] };
+  return { ...res, data: (res as unknown as { data?: any[] }).data ?? [] };
 }
 
 export async function createStoreShippingZone(data: { name: string; countries?: string[]; states?: string[]; rates?: unknown[] }) {
@@ -2460,13 +2460,13 @@ export async function createStoreShippingZone(data: { name: string; countries?: 
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getStoreTaxSettings() {
   const res = await callEdgeFunction<{ data: any }>("store-api", "/settings/tax", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function updateStoreTaxSettings(data: Record<string, unknown>) {
@@ -2475,7 +2475,7 @@ export async function updateStoreTaxSettings(data: Record<string, unknown>) {
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function createStoreTaxRate(data: { name: string; country: string; state?: string; rate: number }) {
@@ -2484,25 +2484,25 @@ export async function createStoreTaxRate(data: { name: string; country: string; 
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getStoreIntegrations() {
   const res = await callEdgeFunction<{ data: any[] }>("store-api", "/settings/integrations", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any[] }).data ?? [] };
+  return { ...res, data: (res as unknown as { data?: any[] }).data ?? [] };
 }
 
 export async function getStoreEmailTemplates() {
   const res = await callEdgeFunction<{ data: any[] }>("store-api", "/settings/email-templates", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any[] }).data ?? [] };
+  return { ...res, data: (res as unknown as { data?: any[] }).data ?? [] };
 }
 
 export async function getStoreLegalPages() {
   const res = await callEdgeFunction<{ data: any[] }>("store-api", "/settings/legal-pages", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any[] }).data ?? [] };
+  return { ...res, data: (res as unknown as { data?: any[] }).data ?? [] };
 }
 
 export async function updateStoreLegalPage(pageType: string, data: { title: string; content: string; slug: string; meta_description?: string; is_published?: boolean }) {
@@ -2511,13 +2511,13 @@ export async function updateStoreLegalPage(pageType: string, data: { title: stri
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getStoreWebhooks() {
   const res = await callEdgeFunction<{ data: any[] }>("store-api", "/settings/webhooks", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any[] }).data ?? [] };
+  return { ...res, data: (res as unknown as { data?: any[] }).data ?? [] };
 }
 
 export async function createStoreWebhook(data: { url: string; events: string[] }) {
@@ -2526,7 +2526,7 @@ export async function createStoreWebhook(data: { url: string; events: string[] }
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 // ==================== ANALYTICS ====================
@@ -2534,13 +2534,13 @@ export async function createStoreWebhook(data: { url: string; events: string[] }
 export async function getAnalyticsDashboard() {
   const res = await callEdgeFunction<{ data: any }>("store-api", "/analytics/dashboard", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getAnalyticsRealtime() {
   const res = await callEdgeFunction<{ data: any }>("store-api", "/analytics/realtime", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getAnalyticsRevenue(params?: { period?: string }) {
@@ -2552,25 +2552,25 @@ export async function getAnalyticsRevenue(params?: { period?: string }) {
     { method: "GET" }
   );
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getAnalyticsProducts() {
   const res = await callEdgeFunction<{ data: any[] }>("store-api", "/analytics/products", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data ?? [] };
+  return { ...res, data: (res as unknown as { data?: any }).data ?? [] };
 }
 
 export async function getAnalyticsCustomers() {
   const res = await callEdgeFunction<{ data: any }>("store-api", "/analytics/customers", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getAnalyticsCustomerCohorts() {
   const res = await callEdgeFunction<{ data: any[] }>("store-api", "/analytics/customers/cohorts", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data ?? [] };
+  return { ...res, data: (res as unknown as { data?: any }).data ?? [] };
 }
 
 export async function getAnalyticsTraffic(params?: { period?: string }) {
@@ -2582,7 +2582,7 @@ export async function getAnalyticsTraffic(params?: { period?: string }) {
     { method: "GET" }
   );
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data ?? [] };
+  return { ...res, data: (res as unknown as { data?: any }).data ?? [] };
 }
 
 export async function getAnalyticsForecast(params?: { horizon?: string }) {
@@ -2594,7 +2594,7 @@ export async function getAnalyticsForecast(params?: { horizon?: string }) {
     { method: "GET" }
   );
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data ?? [] };
+  return { ...res, data: (res as unknown as { data?: any }).data ?? [] };
 }
 
 export async function generateAnalyticsForecast(params?: { horizon_days?: number }) {
@@ -2603,7 +2603,7 @@ export async function generateAnalyticsForecast(params?: { horizon_days?: number
     body: params || {},
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function getAnalyticsInsights(params?: { unread_only?: boolean }) {
@@ -2615,7 +2615,7 @@ export async function getAnalyticsInsights(params?: { unread_only?: boolean }) {
     { method: "GET" }
   );
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data ?? [] };
+  return { ...res, data: (res as unknown as { data?: any }).data ?? [] };
 }
 
 export async function markAnalyticsInsightRead(insightId: string) {
@@ -2625,7 +2625,7 @@ export async function markAnalyticsInsightRead(insightId: string) {
 export async function getAnalyticsReports() {
   const res = await callEdgeFunction<{ data: any[] }>("store-api", "/analytics/reports", { method: "GET" });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data ?? [] };
+  return { ...res, data: (res as unknown as { data?: any }).data ?? [] };
 }
 
 export async function createAnalyticsReport(data: {
@@ -2641,7 +2641,7 @@ export async function createAnalyticsReport(data: {
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: any }).data };
+  return { ...res, data: (res as unknown as { data?: any }).data };
 }
 
 export async function exportAnalyticsReport(data: {
@@ -2655,7 +2655,7 @@ export async function exportAnalyticsReport(data: {
     body: data,
   });
   if (!res.success) return res;
-  return { ...res, data: (res as { data?: string }).data };
+  return { ...res, data: (res as unknown as { data?: string }).data };
 }
 
 // Export all functions as a namespace-like object for compatibility
